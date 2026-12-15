@@ -36,4 +36,4 @@
 - Should work on everything, except for Nokias or something (even on foldables!).
 - English 🇺🇸, Russian 🇷🇺, other languages maybe later?
 - Save, load and share designs with your friends.
-- Internal API and onboarding for agents if ur too lazy.
+- WebMCP support and onboarding for agents if ur too lazy.

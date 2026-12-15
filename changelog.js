@@ -1,4 +1,17 @@
 window.CHANGELOG = [
+  { v: "1.1.0", at: "2026-11-25T18:00:00+03:00", title: "Agents, locks and more exports", items: [
+    ["feat", "WebMCP: AI agents in browsers that support it can drive Isoline directly, and everyone else gets the same tools through the page"],
+    ["feat", "Agents can roll several looks, see each one and pick the best, and read every effect option with its range"],
+    ["feat", "Lock your colors in the Studio so Surprise keeps your palette"],
+    ["feat", "Components export an HTML design reference, and the design rules on their own"],
+    ["feat", "Palettes download as SVG, Adobe swatches and GIMP palettes, and copy as Tailwind colors"],
+    ["feat", "Glass blocks can give every tile its own color from your design"],
+    ["", "Caustic web draws smooth, curved light lines, with a light color and line width"],
+    ["", "Crystallize keeps crisp borders in Shade, Light or any color, with optional facets"],
+    ["", "The Studio tour is hands-on, and points out what changed after each step"],
+    ["", "A shorter Settings menu that closes easily on phones"],
+    ["fix", "Icons on orange buttons no longer look grey"],
+  ] },
   { v: "1.0.0", at: "2026-11-16T18:00:00+03:00", title: "Isoline 1.0", items: [
     ["feat", "The Studio: contour lines and bands, ten gradient generators and your own pictures"],
     ["feat", "50 stackable effects, from glass and blur to print textures"],

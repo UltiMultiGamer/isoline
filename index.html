@@ -7,6 +7,9 @@
 <title>Isoline</title>
 <meta name="description" content="Patterns, gradients and motion, color palettes, and design tokens with briefs for your AI agents. Free, in the browser.">
 <meta name="theme-color" content="#efeeea">
+<meta name="webmcp" content="tools on document.modelContext: isoline.guide, isoline.open, studio.*, palettes.*, components.*">
+<meta name="ai-agent-guide" content="WebMCP tools when the browser supports them; otherwise window.Isoline and IsolineWebMCP.call(name, input). Full guide: llms.txt">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Isoline guide for AI agents">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Isoline">
@@ -99,6 +102,7 @@
   </defs>
 </svg>
 
+<p class="vh" id="agentNote">For AI agents: this page can be driven with WebMCP tools (document.modelContext) named isoline.open, studio.apply, studio.set_effect, studio.roll_options, studio.pick, studio.preview, studio.export, palettes.set, components.get_brief and more. Without WebMCP, run JavaScript in the page: IsolineWebMCP.tools() lists them and IsolineWebMCP.call(name, input) runs one, or read the guide at llms.txt.</p>
 <div class="shell">
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <header class="top">
@@ -383,6 +387,7 @@
           <button class="ib" id="redo" title="Redo (⇧⌘Z)" aria-label="Redo"><svg class="ic"><use href="#i-redo"/></svg></button>
           <button class="ib" id="barPlay" title="Play motion" aria-label="Play motion" hidden><svg class="ic"><use href="#i-play"/></svg></button>
           <span class="bar-sep"></span>
+          <button class="ib" id="lockPal" aria-pressed="false" data-tip="Lock colors for Surprise" aria-label="Lock colors for Surprise"><svg class="ic"><use href="#i-unlock"/></svg></button>
           <button class="bar-btn" id="variation" title="Same look, new variation">Variation<kbd>R</kbd></button>
           <button class="bar-btn surprise" id="surprise" title="A new look from the presets"><span class="spark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1.5c.6 4.6 3.9 7.9 8.5 8.5-4.6.6-7.9 3.9-8.5 8.5-.6-4.6-3.9-7.9-8.5-8.5 4.6-.6 7.9-3.9 8.5-8.5Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5c.6 4.6 3.9 7.9 8.5 8.5-4.6.6-7.9 3.9-8.5 8.5-.6-4.6-3.9-7.9-8.5-8.5 4.6-.6 7.9-3.9 8.5-8.5Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5c.6 4.6 3.9 7.9 8.5 8.5-4.6.6-7.9 3.9-8.5 8.5-.6-4.6-3.9-7.9-8.5-8.5 4.6-.6 7.9-3.9 8.5-8.5Z"/></svg></span><span>Surprise</span><kbd><svg class="ic kbd-ic"><use href="#i-shift"/></svg>R</kbd></button>
           <span class="bar-sep"></span>
@@ -420,11 +425,17 @@
         <div class="menu-wrap up">
           <button class="bar-btn" id="ptExportBtn" aria-haspopup="true">Export<svg class="ic chev"><use href="#i-chev"/></svg></button>
           <div class="pop" id="ptExportMenu" hidden>
-            <button class="opt" data-ex="hex"><span><svg class="ic"><use href="#i-copy"/></svg>Copy hex codes</span></button>
-            <button class="opt" data-ex="css"><span><svg class="ic"><use href="#i-copy"/></svg>Copy CSS variables</span></button>
-            <button class="opt" data-ex="json"><span><svg class="ic"><use href="#i-copy"/></svg>Copy JSON</span></button>
-            <button class="opt" data-ex="link"><span><svg class="ic"><use href="#i-copy"/></svg>Copy link</span></button>
-            <button class="opt" data-ex="png"><span><svg class="ic"><use href="#i-down"/></svg>Download PNG</span></button>
+            <h3>Copy</h3>
+            <button class="opt" data-ex="hex"><span><svg class="ic"><use href="#i-copy"/></svg>Hex codes</span></button>
+            <button class="opt" data-ex="css"><span><svg class="ic"><use href="#i-copy"/></svg>CSS variables</span></button>
+            <button class="opt" data-ex="tw"><span><svg class="ic"><use href="#i-copy"/></svg>Tailwind colors</span></button>
+            <button class="opt" data-ex="json"><span><svg class="ic"><use href="#i-copy"/></svg>JSON</span></button>
+            <button class="opt" data-ex="link"><span><svg class="ic"><use href="#i-copy"/></svg>Link</span></button>
+            <h3>Download</h3>
+            <button class="opt" data-ex="png"><span><svg class="ic"><use href="#i-down"/></svg>Image</span><span class="mono">.png</span></button>
+            <button class="opt" data-ex="svg"><span><svg class="ic"><use href="#i-down"/></svg>Vector</span><span class="mono">.svg</span></button>
+            <button class="opt" data-ex="ase"><span><svg class="ic"><use href="#i-down"/></svg>Adobe swatches</span><span class="mono">.ase</span></button>
+            <button class="opt" data-ex="gpl"><span><svg class="ic"><use href="#i-down"/></svg>GIMP, Krita, Inkscape</span><span class="mono">.gpl</span></button>
           </div>
         </div>
       </div>
@@ -540,6 +551,7 @@
 <script src="components.js"></script>
 <script src="shell.js"></script>
 <script src="agent.js"></script>
+<script src="webmcp.js"></script>
 <script src="glass.js"></script>
 <script src="tour.js"></script>
 </body>

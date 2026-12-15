@@ -158,7 +158,8 @@
     if (reduce.matches || !document.startViewTransition || document.documentElement.classList.contains("vt")) { update(); return; }
     const html = document.documentElement;
     html.classList.add("vt-local");
-    document.startViewTransition(update).finished.finally(() => html.classList.remove("vt-local"));
+    const vt = document.startViewTransition(update); vt.ready.catch(() => {});
+    vt.finished.catch(() => {}).finally(() => html.classList.remove("vt-local"));
   }
 
   function autosize(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + 2 + "px"; }

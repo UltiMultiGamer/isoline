@@ -1006,6 +1006,81 @@
     if (kind === "dev") out += `\n## Tokens as CSS variables\n\`\`\`css\n${cssVars()}\`\`\`\n\n## Tailwind v4 theme\n\`\`\`css\n${tailwind()}\`\`\`\n` + (libs ? `\n## Suggested libraries${K.fw !== "All" ? " for " + K.fw : ""}\n${libs}\n` : "");
     return out;
   }
+  const rulesList = () => K.rules.filter((x) => x.on && x.t.trim()).map((x) => x.t.trim());
+  const rulesMd = () => `# Design rules\n\n${rulesList().map((x) => `- ${x}`).join("\n")}\n`;
+  function referenceHTML() {
+    const t = tokens(), link = fontsLink(), C2 = root.Color;
+    const swatch = ([k, v]) => {
+      const on = C2.contrast(v, "#ffffff") >= C2.contrast(v, "#111111") ? "#ffffff" : "#111111";
+      return `<figure class="sw"><div style="background:${v};color:${on}"><b>${esc(k)}</b><span>${C2.contrast(v, t.color.bg).toFixed(1)}:1 on bg</span></div><figcaption><code>${v}</code><span>${esc(C2.name(v))}</span></figcaption></figure>`;
+    };
+    const sizes = Object.entries(t.size).reverse().map(([k, px]) => `<div class="ts"><code>${k}, ${px}px</code><p style="font-size:${px}px;${["xl", "2xl", "3xl", "4xl"].includes(k) ? "font-family:var(--font-heading);font-weight:var(--heading-weight);letter-spacing:var(--heading-tracking);line-height:1.1" : ""}">The quick brown fox jumps over the lazy dog</p></div>`).join("");
+    const spaces = Object.entries(t.space).map(([k, px]) => `<div class="sp"><i style="width:${px}px"></i><code>space-${k}, ${px}px</code></div>`).join("");
+    const rules = rulesList().map((x) => `<li>${esc(x)}</li>`).join("");
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design reference</title>
+${link ? `<link rel="stylesheet" href="${link}">` : ""}
+<style>
+${cssVars().replace(/^\/\*.*\*\/\n/, "")}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.55; }
+main { max-width: 1040px; margin: 0 auto; padding: var(--space-12) var(--space-6) var(--space-16); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); line-height: 1.15; margin: 0; }
+h1 { font-size: var(--text-3xl); } h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); } h3 { font-size: var(--text-lg); }
+section { padding: var(--space-8) 0; border-top: 1px solid var(--color-border); }
+header { padding-bottom: var(--space-8); } header p { color: var(--color-muted); margin: var(--space-2) 0 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8em; color: var(--color-muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+.sw { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; background: var(--color-surface); }
+.sw div { height: 92px; padding: var(--space-3); display: flex; flex-direction: column; justify-content: space-between; } .sw b { font-size: .9em; } .sw span { font-size: .75em; opacity: .85; }
+.sw figcaption { padding: var(--space-2) var(--space-3); display: grid; font-size: .8em; } .sw figcaption span { color: var(--color-muted); }
+.ts { display: grid; grid-template-columns: 130px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; } .ts p { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sp { display: flex; align-items: center; gap: var(--space-3); padding: 4px 0; } .sp i { height: 14px; background: var(--color-accent); border-radius: 3px; display: block; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.btn { font: inherit; font-weight: 600; padding: var(--space-2) var(--space-4); border-radius: var(--radius-button); border: 1px solid transparent; cursor: pointer; transition: transform var(--duration) var(--easing), background var(--duration) var(--easing); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--color-accent); color: var(--color-on-accent); box-shadow: var(--shadow); }
+.btn.secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn.ghost { background: transparent; color: var(--color-text); }
+.field { font: inherit; padding: var(--space-2) var(--space-3); border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); min-width: 220px; }
+.field:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-6); max-width: 360px; }
+.card p { color: var(--color-muted); margin: var(--space-2) 0 var(--space-4); }
+.badge { display: inline-block; padding: 2px var(--space-2); border-radius: 999px; font-size: var(--text-sm); font-weight: 600; background: color-mix(in srgb, var(--color-accent) 16%, transparent); color: var(--color-accent); }
+.alert { border-left: 3px solid var(--color-accent); background: var(--color-surface); padding: var(--space-3) var(--space-4); border-radius: var(--radius); max-width: 520px; }
+.tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: calc(var(--radius) + 3px); background: var(--color-surface); border: 1px solid var(--color-border); }
+.tabs span { padding: var(--space-1) var(--space-3); border-radius: var(--radius); font-weight: 600; color: var(--color-muted); } .tabs .on { background: var(--color-bg); color: var(--color-text); box-shadow: var(--shadow); }
+.check { display: inline-flex; gap: var(--space-2); align-items: center; } .check input { accent-color: var(--color-accent); width: 18px; height: 18px; }
+.box { width: 120px; height: 72px; background: var(--color-surface); border: 1px solid var(--color-border); display: grid; place-items: center; font-size: .8em; color: var(--color-muted); }
+ul.rules { padding-left: 1.2em; margin: 0; display: grid; gap: var(--space-2); max-width: 720px; }
+.demo { width: 44px; height: 44px; border-radius: var(--radius); background: var(--color-accent); animation: slide calc(var(--duration) * 2) var(--easing) infinite alternate; }
+@keyframes slide { to { transform: translateX(220px); } }
+@media (prefers-reduced-motion: reduce) { .demo { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Design reference</h1><p>${esc(t.font.heading)} and ${esc(t.font.body)}, base ${t.size.base}px, radius ${t.radius.base}px. Made with Isoline.</p></header>
+${rules ? `<section><h2>Design rules</h2><ul class="rules">${rules}</ul></section>` : ""}
+<section><h2>Color</h2><div class="grid">${Object.entries(t.color).map(swatch).join("")}</div></section>
+<section><h2>Type</h2>${sizes}</section>
+<section><h2>Components</h2>
+<div class="row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn ghost">Ghost</button><span class="badge">Badge</span></div>
+<p></p><div class="row"><input class="field" placeholder="Email address"><label class="check"><input type="checkbox" checked> Remember me</label><div class="tabs"><span class="on">Overview</span><span>Activity</span><span>Settings</span></div></div>
+<p></p><div class="row" style="align-items:flex-start"><div class="card"><h3>Card title</h3><p>Cards sit on the surface color with the border, radius and shadow tokens.</p><button class="btn primary">Continue</button></div><div class="alert"><b>Heads up.</b> Alerts lean on the accent for their edge and keep body text in the text color.</div></div>
+</section>
+<section><h2>Spacing</h2>${spaces}</section>
+<section><h2>Radius and elevation</h2><div class="row"><div class="box" style="border-radius:var(--radius)">radius ${t.radius.base}px</div><div class="box" style="border-radius:var(--radius-button)">button ${t.radius.button === 999 ? "pill" : t.radius.button + "px"}</div><div class="box" style="border-radius:var(--radius);box-shadow:var(--shadow)">shadow</div></div><p><code>${esc(t.shadow)}</code></p></section>
+<section><h2>Motion</h2><div class="demo"></div><p><code>${t.motion.duration}ms, ${esc(t.motion.easing)}, appear ${esc(t.motion.appear)}, stagger ${t.motion.stagger}ms</code></p></section>
+</main>
+</body>
+</html>
+`;
+  }
   const exWrap = document.createElement("div");
   exWrap.className = "menu-wrap"; exWrap.dataset.for = "components";
   exWrap.innerHTML = `<button class="btn primary" id="cpExportBtn" aria-haspopup="true">Export${ic("chev")}</button><div class="pop" id="cpExportMenu" hidden>
@@ -1015,13 +1090,24 @@
     <button class="opt" data-x="json"><span>${ic("copy")}JSON tokens</span></button>
     <h3>For AI agents</h3>
     <button class="opt" data-x="design"><span>${ic("copy")}Design brief</span></button>
-    <button class="opt" data-x="dev"><span>${ic("copy")}Build brief with tokens</span></button></div>`;
+    <button class="opt" data-x="dev"><span>${ic("copy")}Build brief with tokens</span></button>
+    <button class="opt" data-x="rules"><span>${ic("copy")}Design rules only</span></button>
+    <h3>Files</h3>
+    <button class="opt" data-x="html"><span>${ic("down")}HTML reference</span><span class="mono">.html</span></button>
+    <button class="opt" data-x="rulesmd"><span>${ic("down")}Design rules</span><span class="mono">.md</span></button></div>`;
   document.querySelector(".top-right").insertBefore(exWrap, document.querySelector(".top-right").lastElementChild);
   $("cpExportBtn").onclick = (e) => { e.stopPropagation(); $("cpExportMenu").hidden = !$("cpExportMenu").hidden; root.syncScrim?.(); };
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#cpExportMenu, #cpExportBtn")) { $("cpExportMenu").hidden = true; root.syncScrim?.(); } });
   $("cpExportMenu").onclick = async (e) => {
     const b = e.target.closest("[data-x]"); if (!b) return;
-    const text = { css: cssVars, tw: tailwind, json: jsonTokens, design: () => brief("design"), dev: () => brief("dev") }[b.dataset.x]();
+    if (b.dataset.x === "html" || b.dataset.x === "rulesmd") {
+      $("cpExportMenu").hidden = true; root.syncScrim?.();
+      const [body, type, name] = b.dataset.x === "html" ? [referenceHTML(), "text/html", "design-reference.html"] : [rulesMd(), "text/markdown", "design-rules.md"];
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      root.toastMsg?.("Downloaded " + name);
+      return;
+    }
+    const text = { css: cssVars, tw: tailwind, json: jsonTokens, design: () => brief("design"), dev: () => brief("dev"), rules: rulesMd }[b.dataset.x]();
     $("cpExportMenu").hidden = true; root.syncScrim?.();
     try { await navigator.clipboard.writeText(text); root.toastMsg?.("Copied"); } catch (err) { root.toastMsg?.("Clipboard is blocked here"); }
   };
@@ -1056,5 +1142,5 @@
     leftKey = ""; setMode(K.mode);
   }
   function prepare() { if (leftKey || root.Shell?.route === "components") return; setMode(K.mode); leftKey = pageKey(); }
-  root.Components = { onShow, prepare, art: refreshArt, onHide: () => (leftKey = pageKey()), usePalette, remix, look, setLook, summary, sizer, preview, tokens, brief, cssVars, libraries: () => LIBS.slice(), state: () => JSON.parse(JSON.stringify(K)) };
+  root.Components = { onShow, prepare, art: refreshArt, onHide: () => (leftKey = pageKey()), usePalette, remix, look, setLook, summary, sizer, preview, tokens, brief, cssVars, rules: rulesMd, referenceHTML, libraries: () => LIBS.slice(), state: () => JSON.parse(JSON.stringify(K)) };
 })(window);

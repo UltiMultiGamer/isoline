@@ -316,6 +316,32 @@
     else if (kind === "css") text = ":root {\n" + hexes.map((h, i) => `  --${slug(names[i]) || "color-" + (i + 1)}: ${h};`).join("\n") + "\n}";
     else if (kind === "json") text = JSON.stringify(hexes.map((h, i) => ({ name: names[i], hex: h })), null, 2);
     else if (kind === "link") text = location.href.split("#")[0] + "#/palettes/" + hexes.map((h) => h.slice(1)).join("-");
+    else if (kind === "tw") text = "colors: {\n" + hexes.map((h, i) => `  "${slug(names[i]) || "color-" + (i + 1)}": "${h}",`).join("\n") + "\n}";
+    else if (kind === "svg" || kind === "ase" || kind === "gpl") {
+      const base = `palette-${hexes.map((h) => h.slice(1)).join("-")}`, rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+      let blob;
+      if (kind === "svg") {
+        const W = 1600, H = 900, w = W / hexes.length, e = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        blob = new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Instrument Sans, Helvetica, Arial, sans-serif">\n` + hexes.map((h, i) => `  <g><rect x="${(i * w).toFixed(2)}" y="0" width="${(w + 0.5).toFixed(2)}" height="${H}" fill="${h}"/><text x="${(i * w + 28).toFixed(2)}" y="${H - 70}" font-size="30" font-weight="600" fill="${textOn(h)}">${h.slice(1).toUpperCase()}</text><text x="${(i * w + 28).toFixed(2)}" y="${H - 38}" font-size="20" font-weight="500" fill="${textOn(h)}" fill-opacity=".75">${e(names[i])}</text></g>`).join("\n") + "\n</svg>\n"], { type: "image/svg+xml" });
+      } else if (kind === "gpl") {
+        blob = new Blob([`GIMP Palette\nName: ${names[Math.floor(names.length / 2)]}\nColumns: ${hexes.length}\n#\n` + hexes.map((h, i) => rgb(h).map((v) => String(v).padStart(3)).join(" ") + "\t" + names[i]).join("\n") + "\n"], { type: "text/plain" });
+      } else {
+        const blocks = hexes.map((h, i) => {
+          const name = names[i] + "\0", len = 2 + name.length * 2 + 4 + 12 + 2, b = new DataView(new ArrayBuffer(6 + len));
+          let o = 0; b.setUint16(o, 1); o += 2; b.setUint32(o, len); o += 4; b.setUint16(o, name.length); o += 2;
+          for (const ch of name) { b.setUint16(o, ch.charCodeAt(0)); o += 2; }
+          for (const ch of "RGB ") b.setUint8(o++, ch.charCodeAt(0));
+          for (const v of rgb(h)) { b.setFloat32(o, v / 255); o += 4; }
+          b.setUint16(o, 2);
+          return b.buffer;
+        });
+        const head = new DataView(new ArrayBuffer(12));
+        [65, 83, 69, 70].forEach((c, k) => head.setUint8(k, c)); head.setUint16(4, 1); head.setUint16(6, 0); head.setUint32(8, blocks.length);
+        blob = new Blob([head.buffer, ...blocks], { type: "application/octet-stream" });
+      }
+      root.downloadBlob?.(blob, `${base}.${kind}`, "Palette saved");
+      return;
+    }
     else if (kind === "png") {
       const W = 1600, H = 900, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       const x = cv.getContext("2d"), w = W / hexes.length;

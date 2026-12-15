@@ -908,7 +908,7 @@ void main() {
   o = vec4(acc / 4.0, tex(vUv).a);
 }`,
 
-    mesh: `uniform float uCell; uniform float uGap; uniform float uRad; uniform float uRound; uniform float uThick; uniform float uFrost; uniform float uTint; uniform float uLight; uniform float uFade; uniform float uFadeAng; uniform float uHexT; uniform float uBlend; uniform float uAsp; uniform float uBump; uniform float uMerge; uniform float uChecker;
+    mesh: `uniform float uCell; uniform float uGap; uniform float uRad; uniform float uRound; uniform float uThick; uniform float uFrost; uniform float uTint; uniform float uLight; uniform float uFade; uniform float uFadeAng; uniform float uHexT; uniform float uBlend; uniform float uAsp; uniform float uBump; uniform float uMerge; uniform float uChecker; uniform float uShuf;
 float sdHexT(vec2 p, float r) {
   const vec3 k = vec3(-0.866025404, 0.5, 0.577350269);
   p = abs(p); p -= 2.0 * min(dot(k.xy, p), 0.0) * k.xy; p -= vec2(clamp(p.x, -k.z * r, k.z * r), r);
@@ -970,6 +970,12 @@ void main() {
   c = mix(c, c2, w2);
   vec3 inside = glassMat(vUv, g, sd, uThick * hb.x, uFrost * cell * 0.15, uTint, uLight, 16);
   vec4 base = tex(vUv);
+  if (uShuf > 0.0) {
+    vec2 rid = floor(bc / cell * 2.0 + 0.5);
+    vec2 ru = vec2(hash(rid * 0.731 + uSeed), hash(rid * 1.379 + 7.13 + uSeed)) * 0.9 + 0.05;
+    vec3 tcol = meanAt(ru, hb * asp * 0.5);
+    inside = mix(inside, clamp(tcol + (inside - base.rgb) * 0.85, 0.0, 1.0), uShuf);
+  }
   float shadow = 0.22 * min(uLight, 1.0) * (1.0 - 0.6 * uTint) * exp(-max(fieldSD(d + vec2(0.0, cell * 0.02), c, tc), 0.0) / (cell * 0.05));
   vec3 outside = base.rgb * (1.0 - shadow);
   float aa = 0.6 / uK;
@@ -1103,26 +1109,30 @@ void main() {
 }`,
 
 
-    water: `uniform float uAmt; uniform float uScale; uniform float uCaustic; uniform float uAnim; uniform float uTime;
+    water: `uniform float uAmt; uniform float uScale; uniform float uCaustic; uniform float uAnim; uniform float uTime; uniform vec3 uCCol; uniform float uWidth;
 float H(vec2 q) { return 0.6 * sin(q.x * 1.3 + 1.7 * sin(q.y * 0.7)) * 0.25 + fbm(q) + 0.5 * fbm(q * 2.1 + vec2(4.7, 1.9)); }
 vec2 h2(vec2 p) { return vec2(hash(p), hash(p + 17.31)); }
-float cellEdge(vec2 p) {
+vec2 site(vec2 c) { return c + 0.5 + 0.4 * sin(6.2831 * h2(c) + uSeed * 0.37 + 6.2831853 * uTime * uAnim); }
+float smn(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float web(vec2 p) {
   vec2 n = floor(p), f = fract(p), mr = vec2(0.0), mg = vec2(0.0); float md = 8.0;
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-    vec2 g = vec2(float(i), float(j)), r = g + 0.5 + 0.38 * sin(6.2831 * h2(n + g) + uSeed * 0.37 + 6.2831853 * uTime * uAnim) - f;
+    vec2 g = vec2(float(i), float(j)), r = site(n + g) - n - f;
     float d = dot(r, r); if (d < md) { md = d; mr = r; mg = g; }
   }
   md = 8.0;
   for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
-    vec2 g = mg + vec2(float(i), float(j)), r = g + 0.5 + 0.38 * sin(6.2831 * h2(n + g) + uSeed * 0.37 + 6.2831853 * uTime * uAnim) - f;
-    if (dot(mr - r, mr - r) > 1e-5) md = min(md, dot(0.5 * (mr + r), normalize(r - mr)));
+    vec2 g = mg + vec2(float(i), float(j)), r = site(n + g) - n - f;
+    if (dot(mr - r, mr - r) > 1e-5) md = smn(md, dot(0.5 * (mr + r), normalize(r - mr)), 0.11);
   }
   return md;
 }
-float causticLayer(vec2 p) {
-  float e = cellEdge(p), aa = fwidth(p.x) * 1.2;
-  float core = 1.0 - smoothstep(0.0, 0.045 + aa, e), glow = exp(-e / (0.13 + aa));
-  return clamp(0.7 * core + 0.45 * glow * glow, 0.0, 1.0);
+float causticLayer(vec2 p, float k) {
+  float e = web(p), aa = fwidth(p.x);
+  float w = uWidth * (0.012 + 0.016 * vnoise(p * 0.6 + 5.3 + k)) + aa * 0.6;
+  float x = max(e, 0.0) / w, line = exp(-x * x * 0.5) * (1.0 + 0.35 * smoothstep(0.0, -0.05, e));
+  float glow = exp(-max(e, 0.0) / (0.07 + aa));
+  return clamp(0.95 * line + 0.22 * glow * glow, 0.0, 1.3);
 }
 void main() {
   vec2 q = dp() / uScale; float e = 0.12;
@@ -1130,10 +1140,13 @@ void main() {
   vec2 bend = toUv(g * uAmt * uScale * 0.05);
   vec4 c = tex(vUv + bend);
   vec2 cp = q * 2.2 + vec2(vnoise(q * 1.1 + 3.1), vnoise(q * 1.1 + 7.7)) * 1.3 + uSeed * 0.71;
+  cp += vec2(vnoise(cp * 0.9 + 1.7), vnoise(cp * 0.9 + 9.2)) * 0.42 - 0.21;
   vec2 cq = mat2(0.8, -0.6, 0.6, 0.8) * cp * 1.6 + 11.3;
-  float l = clamp(causticLayer(cp) + 0.45 * causticLayer(cq), 0.0, 1.0);
+  cq += vec2(vnoise(cq * 0.9 + 4.4), vnoise(cq * 0.9 + 2.6)) * 0.42 - 0.21;
+  float l1 = causticLayer(cp, 0.0), l2 = causticLayer(cq, 3.0);
+  float l = clamp(1.0 - (1.0 - min(l1, 1.0)) * (1.0 - 0.5 * min(l2, 1.0)) + 0.15 * max(l1 - 1.0, 0.0), 0.0, 1.0);
   float cellPx = uScale / 2.2 * uK; l *= smoothstep(5.0, 14.0, cellPx);
-  vec3 light = vec3(1.0, 0.99, 0.95) * l * min(uCaustic, 2.0) * 0.55;
+  vec3 light = uCCol * l * min(uCaustic, 2.0) * 0.6;
   float face = clamp(-dot(g, vec2(0.6, -0.8)) * 0.12 * min(uAmt, 2.0), -0.12, 0.12);
   vec3 col = c.rgb * (1.0 + face);
   o = vec4(1.0 - (1.0 - clamp(col, 0.0, 1.0)) * (1.0 - clamp(light, 0.0, 1.0)), c.a);
@@ -1504,8 +1517,8 @@ void main() {
   o = vec4(col, 1.0);
 }`,
 
-    voronoi: `uniform float uCell; uniform float uEdge;
-vec2 h2(vec2 p) { return vec2(hash(p + uSeed), hash(p + 19.19 + uSeed)); }
+    voronoi: `uniform float uCell; uniform float uBorder; uniform float uBMode; uniform vec3 uBCol; uniform float uFacet;
+vec2 h2(vec2 p) { return vec2(hash(p + uSeed), hash(p + 19.19 + uSeed)) * 0.84 + 0.08; }
 void main() {
   vec2 d = dp() / uCell, i = floor(d), f = fract(d), mg = vec2(0.0), mr = vec2(0.0);
   float md = 8.0;
@@ -1518,9 +1531,15 @@ void main() {
     vec2 g = mg + vec2(float(x), float(y)), r = g + h2(i + g) - f;
     if (dot(mr - r, mr - r) > 1e-5) md = min(md, dot(0.5 * (mr + r), normalize(r - mr)));
   }
-  vec4 c = tex(toUv((i + mg + h2(i + mg)) * uCell));
-  float e = 1.0 - smoothstep(0.0, uEdge + 0.001, 2.0 * md);
-  o = vec4(c.rgb * (1.0 - e * 0.65), c.a);
+  vec2 cc = (i + mg + h2(i + mg)) * uCell; float sp = uCell * 0.16;
+  vec4 c = (2.0 * tex(toUv(cc)) + tex(toUv(cc + vec2(sp, 0.0))) + tex(toUv(cc - vec2(sp, 0.0))) + tex(toUv(cc + vec2(0.0, sp))) + tex(toUv(cc - vec2(0.0, sp)))) / 6.0;
+  vec2 rel = -mr; float rl = length(rel);
+  float facet = rl > 1e-4 ? dot(rel / rl, vec2(-0.6, -0.8)) * min(rl * 2.2, 1.0) : 0.0;
+  vec3 col = clamp(c.rgb * (1.0 + uFacet * 0.24 * facet) + uFacet * 0.04 * facet, 0.0, 1.0);
+  float aa = 0.6 / uK, w = uBorder * 0.5, px = md * uCell;
+  float e = uBorder > 0.0 ? 1.0 - smoothstep(w - aa, w + aa, px) : 0.0;
+  vec3 bc = uBMode < 0.5 ? col * 0.45 : uBMode < 1.5 ? mix(col, vec3(1.0), 0.7) : uBCol;
+  o = vec4(mix(col, bc, e), c.a);
 }`,
 
     scan: `uniform float uSpace; uniform float uStr;
@@ -2113,7 +2132,7 @@ void main() {
       switch (id) {
         case "liquify": return { uAmt: e.amount, uScale: e.scale };
         case "glass": return { uWidth: e.width, uAngle: rad(e.angle), uRound: e.round ?? 1, uThick: e.thick ?? 0.6, uFrost: e.frost ?? 0.2, uTint: e.tint || 0, uLight: e.light ?? 0.5, uBlend: e.blend || 0, uBump: e.texture || 0 };
-        case "mesh": return { uCell: e.cell, uGap: e.gap ?? 1, uRad: e.radius ?? 0.25, uRound: e.round ?? 0.4, uThick: e.thick ?? 0.6, uFrost: e.frost ?? 0.3, uTint: e.tint || 0, uLight: e.light ?? 0.6, uFade: e.fade || 0, uFadeAng: rad(e.fadeAngle ?? 45), uHexT: e.layout === "hex" ? 1 : 0, uBlend: e.blend || 0, uBump: e.texture || 0, uAsp: e.stretch ?? 1, uMerge: e.merge || 0, uChecker: e.checker ? 1 : 0 };
+        case "mesh": return { uCell: e.cell, uGap: e.gap ?? 1, uRad: e.radius ?? 0.25, uRound: e.round ?? 0.4, uThick: e.thick ?? 0.6, uFrost: e.frost ?? 0.3, uTint: e.tint || 0, uLight: e.light ?? 0.6, uFade: e.fade || 0, uFadeAng: rad(e.fadeAngle ?? 45), uHexT: e.layout === "hex" ? 1 : 0, uBlend: e.blend || 0, uBump: e.texture || 0, uAsp: e.stretch ?? 1, uMerge: e.merge || 0, uChecker: e.checker ? 1 : 0, uShuf: e.shuffle || 0 };
         case "pixel": return { uSize: e.size, uBevel: e.bevel };
         case "halftone": return { uSize: e.size, uAngle: rad(e.angle), uMono: e.mono ? 1 : 0, uInk: ink, uPaper: paper, uShape: Math.max(0, ["circle", "square", "triangle", "star"].indexOf(e.shape)), uHex: e.grid === "hex" ? 1 : 0, uTurn: e.turn ? 1 : 0, uTone: e.tone ? 1 : 0, uEven: e.even ? 1 : 0, uMerge: e.merge === false ? 0 : 1, uClassic: e.classic ? 1 : 0 };
         case "ascii": {
@@ -2139,7 +2158,7 @@ void main() {
         case "posterize": return { uLevels: e.levels };
         case "linescreen": return { uSpace: e.spacing, uAngle: rad(e.angle), uMono: e.mono ? 1 : 0, uInk: ink, uPaper: paper, uFlow: e.flow || 0, uFlowSize: e.flowSize || 300, uDash: e.dash || 0, uDashLen: e.dashLen || 24, uInv: e.invert ? 1 : 0, uRip: e.ripple || 0, uRipLen: e.ripLen || 40, uRA: [e.x ?? 0.15, 1 - (e.y ?? 0.9)], uRB: [e.x2 ?? 0.85, 1 - (e.y2 ?? 0.9)], uSteps: e.steps || 0, uHair: e.hair || 0 };
         case "riso": return { uSize: e.size, uOff: e.offset, uGrain: e.grain, uInkA: hex3(e.inkA), uInkB: hex3(e.inkB), uPaper: hex3(e.paper) };
-        case "voronoi": return { uCell: e.cell, uEdge: e.edge };
+        case "voronoi": return { uCell: e.cell, uBorder: e.border ?? Math.min(8, (e.edge ?? 0.06) * e.cell), uBMode: e.borderMode === "light" ? 1 : e.borderMode === "color" ? 2 : 0, uBCol: hex3(e.borderColor || "#1c1c1e"), uFacet: e.facets ?? 0.25 };
         case "scan": return { uSpace: e.spacing, uStr: e.strength };
         case "guilloche": return { uMd: Math.max(0, ["rings", "rosette", "waves"].indexOf(e.mode)), uSpace: e.spacing, uWidth: e.width, uCount: e.count, uTone: e.tone, uOver: e.over, uMono: e.mono ? 1 : 0, uInk: ink, uPaper: paper, uC: [e.x ?? 0.5, 1 - (e.y ?? 0.5)] };
         case "ridge": return { uSpace: e.spacing, uHeight: e.height, uWidth: e.width, uRNoise: e.noise, uFill: e.fill, uMono: e.mono ? 1 : 0, uInk: ink, uPaper: paper };
@@ -2157,7 +2176,7 @@ void main() {
         case "glowlines": return { uLevels: e.levels, uWidth: e.width, uGlow: e.glow, uDim: e.dim, uCore: e.core, uAnim: e.anim ? 1 : 0, uSide: e.side || 0 };
         case "bulge": return { uAmt: e.amount, uRad: e.radius, uC: [e.x, 1 - e.y] };
         case "ripple": return { uAmp: e.amp, uLen: e.length, uDecay: e.decay, uShade: e.shade, uC: [e.x, 1 - e.y], uAnim: e.anim ? Math.round(e.speed || 3) : 0 };
-        case "water": return { uAmt: e.amount, uScale: e.scale, uCaustic: e.caustic, uAnim: e.anim ? 1 : 0 };
+        case "water": return { uAmt: e.amount, uScale: e.scale, uCaustic: e.caustic, uAnim: e.anim ? 1 : 0, uCCol: hex3(e.color || "#fffcf2"), uWidth: e.width ?? 1 };
         case "sea": return { uAmt: e.amount, uScale: e.scale, uCaustic: e.caustic, uChop: e.chop ?? 0.5, uDepth: e.depth ?? 0.3, uSpeed: Math.round(e.speed ?? 1) };
         case "cmyk": return { uSize: e.size, uAngle: rad(e.angle), uPaper: paper, uShape: Math.max(0, ["circle", "square", "triangle", "star"].indexOf(e.shape)) };
         case "paper": return { uCrumple: e.crumple, uFiber: e.fiber, uScale: e.scale };

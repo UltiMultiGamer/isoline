@@ -45,3 +45,11 @@ node tools/record.mjs changelog 1.1.0
 ```
 
 It writes `previews/changelog/1.1.0.webp` and leaves `tips.js` alone. Needs `playwright` and `sharp` 0.34 or newer.
+
+## Agent guide and WebMCP tools
+
+The WebMCP tools live in `webmcp.js` and the guide in `agent.js`. After changing either, regenerate `llms.txt` so the file agents read matches the page:
+
+```bash
+node tools/llms.mjs
+```

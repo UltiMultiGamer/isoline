@@ -62,7 +62,8 @@
       const late = setTimeout(() => vt.skipTransition?.(), matchMedia("(pointer: coarse)").matches ? 1100 : 450);
       const vt = document.startViewTransition(() => { clearTimeout(late); if (want === r) show(r, true); });
       vt.updateCallbackDone.catch(() => {}).finally(() => { if (want === r && route !== r) show(r); });
-      vt.finished.finally(() => { html.classList.remove("vt", "vt-pal"); if (want === r) want = null; });
+      vt.ready.catch(() => {});
+      vt.finished.catch(() => {}).finally(() => { html.classList.remove("vt", "vt-pal"); if (want === r) want = null; });
       return;
     }
     const old = document.querySelector(`.page[data-page="${from}"]`);

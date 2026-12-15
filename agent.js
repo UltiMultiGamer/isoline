@@ -7,9 +7,23 @@
 
   const GUIDE = `# Isoline agent guide
 
-Isoline is a single-page app with three tools. Everything is scriptable from the browser console or an
-automation tool through window.Isoline. Routes: #/ (home), #/studio, #/palettes, #/components.
+Isoline is a single-page app with three tools: Studio (patterns, gradients, effects, motion), Palettes and Components
+(design tokens and a UI kit). Routes: #/ (home), #/studio, #/palettes, #/components.
 A palette can be passed in the URL: #/palettes/2f6fdb-6a9f7a-d8a51f.
+
+## How to drive it
+1. WebMCP (preferred). When the browser supports WebMCP, Isoline registers its tools on document.modelContext and they show
+   up in your tool list: isoline.guide, isoline.open, studio.get_design, studio.apply, studio.use_preset, studio.list,
+   studio.set_effect, studio.roll, studio.preview, studio.roll_options, studio.pick, studio.export, palettes.get,
+   palettes.set, palettes.generate, components.get_tokens, components.get_brief, components.remix.
+   Check with: document.documentElement.dataset.webmcp === "on".
+   To find a good look: studio.roll_options returns numbered images of new looks, studio.pick applies one, and
+   studio.preview shows the canvas after any change. studio.list with kind "effects" or "settings" gives every option
+   with its range, so you never have to guess a value.
+2. No WebMCP but you can run JavaScript in the page: call the same tools with
+   await IsolineWebMCP.call("studio.apply", { settings: { pattern: "rings" } }), list them with IsolineWebMCP.tools(),
+   or use the window.Isoline API below.
+3. Neither: use the interface. Studio has Surprise (Shift+R) and Variation (R); Share, Copy for agents copies this guide.
 
 ## Navigation
 - Isoline.go("studio" | "palettes" | "components" | "home")

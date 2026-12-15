@@ -22,10 +22,10 @@
     ["bulge", "Bulge", "Distort", { amount: 0.6, radius: 0.45, x: 0.5, y: 0.5 }, [{ k: "amount", label: "Amount", min: -1, max: 0.95, step: 0.01, fmt: f2, rand: [-0.5, 0.8] }, { k: "radius", label: "Radius", min: 0.05, max: 1.5, step: 0.01, fmt: f2, rand: [0.3, 0.7] }, { k: "x", label: "Center X", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.7] }, { k: "y", label: "Center Y", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.7] }]],
     ["ripple", "Ripples", "Distort", { amp: 10, length: 60, decay: 0.6, shade: 1, x: 0.5, y: 0.5, anim: false, speed: 3 }, [{ k: "amp", label: "Amplitude", min: 0, max: 60, step: 0.5, fmt: px, rand: [4, 16] }, { k: "length", label: "Wavelength", min: 8, max: 400, step: 1, log: true, fmt: px, rand: [30, 120] }, { k: "decay", label: "Reach", min: 0.05, max: 3, step: 0.01, fmt: f2, rand: [0.3, 1.2] }, { k: "shade", label: "Light", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.5, 1.5] }, { k: "x", label: "Center X", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.7] }, { k: "y", label: "Center Y", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.7] }, { sw: "anim", label: "Animate" }, { k: "speed", label: "Speed", min: 1, max: 12, step: 1, fmt: (v) => v + " rings per loop", hard: [1, 60], when: (e) => e.anim }]],
     ["sea", "Water", "Distort", { amount: 0.9, scale: 360, caustic: 0.6, chop: 0.5, depth: 0.15, speed: 1 }, [{ k: "amount", label: "Refraction", min: 0, max: 4, step: 0.01, fmt: f2, rand: [0.5, 1.6] }, { k: "scale", label: "Wave size", min: 40, max: 1200, step: 5, log: true, fmt: px, rand: [200, 600] }, { k: "caustic", label: "Light", min: 0, max: 2, step: 0.01, fmt: f2, rand: [0.4, 1.1] }, { k: "chop", label: "Chop", min: 0, max: 2, step: 0.01, fmt: f2, rand: [0.2, 0.9] }, { k: "depth", label: "Depth tint", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.5] }, { k: "speed", label: "Speed", min: 0, max: 4, step: 1, fmt: (v) => v + "× per loop", hard: [0, 12] }]],
-    ["water", "Caustic web", "Distort", { amount: 1, scale: 320, caustic: 0.33, anim: false }, [{ k: "amount", label: "Refraction", min: 0, max: 4, step: 0.01, fmt: f2, rand: [0.5, 1.6] }, { k: "scale", label: "Size", min: 40, max: 1200, step: 5, log: true, fmt: px, rand: [180, 520] }, { k: "caustic", label: "Caustics", min: 0, max: 2, step: 0.01, fmt: f2, rand: [0.3, 1] }, { sw: "anim", label: "Animate" }]],
+    ["water", "Caustic web", "Distort", { amount: 1, scale: 320, caustic: 0.33, width: 1, color: "#fffcf2", anim: false }, [{ color: "color", label: "Light color" }, { k: "amount", label: "Refraction", min: 0, max: 4, step: 0.01, fmt: f2, rand: [0.5, 1.6] }, { k: "scale", label: "Size", min: 40, max: 1200, step: 5, log: true, fmt: px, rand: [180, 520] }, { k: "caustic", label: "Caustics", min: 0, max: 2, step: 0.01, fmt: f2, rand: [0.3, 1] }, { k: "width", label: "Line width", min: 0.3, max: 3, step: 0.05, fmt: (v) => v.toFixed(2) + "×", rand: [0.7, 1.5] }, { sw: "anim", label: "Animate" }]],
     ["kaleido", "Kaleidoscope", "Distort", { segments: 6, rotate: 0, zoom: 1 }, [{ k: "segments", label: "Segments", min: 2, max: 16, step: 1, hard: [2, 64], rand: [4, 10] }, { k: "rotate", label: "Rotate", min: 0, max: 360, step: 1, fmt: deg }, { k: "zoom", label: "Zoom", min: 0.3, max: 3, step: 0.01, log: true, fmt: (v) => f2(v) + "×", rand: [0.7, 1.6] }]],
     ["glass", "Fluted glass", "Glass", { width: 44, angle: 90, round: 1, thick: 0.6, frost: 0.2, tint: 0, blend: 0, texture: 0, light: 0.5 }, [{ k: "width", label: "Rib width", min: 4, max: 300, step: 1, log: true, fmt: px, rand: [24, 90] }, { k: "angle", label: "Angle", min: 0, max: 180, step: 1, fmt: deg }, { k: "round", label: "Roundness", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.5, 1] }, { k: "thick", label: "Thickness", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.3, 1.2] }, { k: "frost", label: "Frost", min: 0, max: 1, step: 0.01, fmt: f2, rand: [0, 0.6] }, { k: "tint", label: "Tint", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.4] }, { k: "blend", label: "Blend", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.5] }, { k: "texture", label: "Texture", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.3] }, { k: "light", label: "Shine", min: 0, max: 1.5, step: 0.01, fmt: f2, rand: [0.4, 0.9] }]],
-    ["mesh", "Glass blocks", "Glass", { layout: "grid", cell: 120, gap: 1, radius: 0.2, round: 0.4, thick: 0.6, frost: 0.25, tint: 0, blend: 0, texture: 0, stretch: 1, light: 0.6, fade: 0, fadeAngle: 45, merge: 0, checker: false }, [{ seg: "layout", options: [["grid", "Square"], ["hex", "Hex"]] }, { sw: "checker", label: "Checkerboard" }, { k: "cell", label: "Block size", min: 8, max: 400, step: 1, log: true, fmt: px, rand: [40, 180] }, { k: "gap", label: "Gap", min: 0, max: 4, step: 0.05, fmt: f2, rand: [0.3, 1.5] }, { k: "radius", label: "Corner radius", min: 0, max: 0.5, step: 0.01, fmt: pct, pct: true, rand: [0.1, 0.35] }, { k: "merge", label: "Merge", min: 0, max: 1, step: 0.01, fmt: (v) => (v ? pct(v) : "Off"), pct: true, rand: [0, 0] }, { k: "stretch", label: "Stretch", min: 0.5, max: 3, step: 0.01, log: true, fmt: (v) => v.toFixed(2) + "×", rand: [1, 1] }, { k: "round", label: "Roundness", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.2, 1] }, { k: "thick", label: "Thickness", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.3, 1.2] }, { k: "frost", label: "Frost", min: 0, max: 1, step: 0.01, fmt: f2, rand: [0, 0.6] }, { k: "tint", label: "Tint", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.4] }, { k: "blend", label: "Blend", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.5] }, { k: "texture", label: "Texture", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.3] }, { k: "light", label: "Shine", min: 0, max: 1.5, step: 0.01, fmt: f2, rand: [0.4, 0.9] }, { k: "fade", label: "Fade", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0] }, { k: "fadeAngle", label: "Fade angle", min: 0, max: 360, step: 1, fmt: deg, when: (e) => e.fade > 0 }]],
+    ["mesh", "Glass blocks", "Glass", { layout: "grid", cell: 120, gap: 1, radius: 0.2, round: 0.4, thick: 0.6, frost: 0.25, tint: 0, blend: 0, texture: 0, stretch: 1, light: 0.6, fade: 0, fadeAngle: 45, merge: 0, checker: false, shuffle: 0 }, [{ seg: "layout", options: [["grid", "Square"], ["hex", "Hex"]] }, { sw: "checker", label: "Checkerboard" }, { k: "cell", label: "Block size", min: 8, max: 400, step: 1, log: true, fmt: px, rand: [40, 180] }, { k: "shuffle", label: "Tile colors", min: 0, max: 1, step: 0.01, fmt: (v) => (v ? pct(v) : "Off"), pct: true, rand: [0, 0] }, { k: "gap", label: "Gap", min: 0, max: 4, step: 0.05, fmt: f2, rand: [0.3, 1.5] }, { k: "radius", label: "Corner radius", min: 0, max: 0.5, step: 0.01, fmt: pct, pct: true, rand: [0.1, 0.35] }, { k: "merge", label: "Merge", min: 0, max: 1, step: 0.01, fmt: (v) => (v ? pct(v) : "Off"), pct: true, rand: [0, 0] }, { k: "stretch", label: "Stretch", min: 0.5, max: 3, step: 0.01, log: true, fmt: (v) => v.toFixed(2) + "×", rand: [1, 1] }, { k: "round", label: "Roundness", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.2, 1] }, { k: "thick", label: "Thickness", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.3, 1.2] }, { k: "frost", label: "Frost", min: 0, max: 1, step: 0.01, fmt: f2, rand: [0, 0.6] }, { k: "tint", label: "Tint", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.4] }, { k: "blend", label: "Blend", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.5] }, { k: "texture", label: "Texture", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.3] }, { k: "light", label: "Shine", min: 0, max: 1.5, step: 0.01, fmt: f2, rand: [0.4, 0.9] }, { k: "fade", label: "Fade", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0] }, { k: "fadeAngle", label: "Fade angle", min: 0, max: 360, step: 1, fmt: deg, when: (e) => e.fade > 0 }]],
     ["lens", "Liquid glass", "Glass", { shape: "pill", size: 0.42, x: 0.5, y: 0.5, round: 0.6, thick: 0.8, frost: 0.2, tint: 0, blend: 0, texture: 0, light: 0.6 }, [{ seg: "shape", options: [["circle", "Circle"], ["pill", "Pill"], ["square", "Square"]] }, { k: "size", label: "Size", min: 0.1, max: 1.2, step: 0.01, fmt: f2, rand: [0.3, 0.6] }, { k: "x", label: "Center X", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.35, 0.65] }, { k: "y", label: "Center Y", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.35, 0.65] }, { k: "round", label: "Roundness", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.9] }, { k: "thick", label: "Thickness", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.3, 1.2] }, { k: "frost", label: "Frost", min: 0, max: 1, step: 0.01, fmt: f2, rand: [0, 0.6] }, { k: "tint", label: "Tint", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.4] }, { k: "blend", label: "Blend", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.5] }, { k: "texture", label: "Texture", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.3] }, { k: "light", label: "Shine", min: 0, max: 1.5, step: 0.01, fmt: f2, rand: [0.4, 0.9] }]],
     ["dof", "Depth of field", "Light", { amount: 28, x: 0.5, y: 0.5, focus: 0.12, falloff: 0.35, shape: "point", angle: 0, bokeh: 0.4 }, [{ seg: "shape", options: [["point", "Point"], ["band", "Band"]] }, { k: "amount", label: "Blur", min: 0, max: 160, step: 0.5, fmt: px, rand: [14, 48] }, { k: "x", label: "Focus left to right", min: 0, max: 1, step: 0.005, pct: true, fmt: pct, rand: [0.3, 0.7] }, { k: "y", label: "Focus top to bottom", min: 0, max: 1, step: 0.005, pct: true, fmt: pct, rand: [0.3, 0.7] }, { k: "focus", label: "In focus", min: 0, max: 0.8, step: 0.005, fmt: pct, pct: true, rand: [0.05, 0.25] }, { k: "falloff", label: "Falloff", min: 0.02, max: 1.2, step: 0.01, fmt: f2, rand: [0.2, 0.6] }, { k: "angle", label: "Band angle", min: -90, max: 90, step: 1, fmt: deg, when: (e) => e.shape === "band" }, { k: "bokeh", label: "Bokeh", min: 0, max: 1, step: 0.01, pct: true, fmt: (v) => (v ? pct(v) : "Off"), rand: [0.2, 0.7] }]],
     ["blur", "Progressive blur", "Light", { amount: 32, dir: "bottom", start: 0.35 }, [{ seg: "dir", options: [["top", "Top"], ["bottom", "Bottom"], ["left", "Left"], ["right", "Right"], ["center", "Edges"], ["even", "Even"]] }, { k: "amount", label: "Blur", min: 0, max: 200, step: 0.5, fmt: px, rand: [16, 60] }, { k: "start", label: "Starts at", min: 0, max: 0.95, step: 0.01, fmt: pct, pct: true, rand: [0.25, 0.6] }]],
@@ -53,7 +53,7 @@
     ["dissolve", "Pixel dissolve", "Stylize", { cell: 22, shape: "square", amount: 0.45, edge: 0.2, gap: 0.08, tint: 0.12, dots: 0.4, keep: "dark" }, [{ seg: "shape", options: [["square", "Square"], ["circle", "Circle"], ["tile", "Tile"]] }, { seg: "keep", options: [["dark", "Keep dark"], ["light", "Keep light"]] }, { k: "cell", label: "Cell", min: 4, max: 160, step: 1, log: true, fmt: px, rand: [12, 40] }, { k: "amount", label: "Core", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0.3, 0.6] }, { k: "edge", label: "Edge", min: 0, max: 0.6, step: 0.01, fmt: f2, rand: [0.1, 0.35] }, { k: "gap", label: "Gap", min: 0, max: 0.6, step: 0.01, fmt: pct, pct: true, rand: [0, 0.2] }, { k: "tint", label: "Tint spread", min: 0, max: 0.5, step: 0.01, fmt: f2, rand: [0, 0.25] }, { k: "dots", label: "Dot grid", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.6] }]],
     ["grid", "Grid", "Stylize", { mode: "grid", cell: 160, depth: 4, threshold: 0.12, stroke: 2, radius: 0.1, mono: false }, [{ seg: "mode", options: [["grid", "Split grid"], ["truchet", "Truchet"]] }, { k: "cell", label: "Cell", min: 6, max: 400, step: 1, log: true, fmt: px, rand: [60, 220] }, { k: "depth", label: "Splits", min: 1, max: 6, step: 1, rand: [3, 6], when: (e) => e.mode !== "truchet" }, { k: "threshold", label: "Detail", min: 0.01, max: 0.6, step: 0.01, fmt: f2, rand: [0.05, 0.2], when: (e) => e.mode !== "truchet" }, { k: "stroke", label: "Line width", min: 0, max: 24, step: 0.25, fmt: px, rand: [1, 4] }, { k: "radius", label: "Corner radius", min: 0, max: 0.5, step: 0.01, fmt: pct, pct: true, rand: [0, 0.3], when: (e) => e.mode !== "truchet" }, { sw: "mono", label: "Ink only" }]],
     ["outline", "Outline", "Stylize", { mode: "neon", threshold: 0.12, width: 1.5, glow: 0.6, keep: 0.2, mono: false }, [{ seg: "mode", options: [["neon", "Neon"], ["ink", "Ink"], ["solarize", "Solarize"]] }, { k: "threshold", label: "Threshold", min: 0.01, max: 0.95, step: 0.01, fmt: f2, rand: [0.06, 0.3] }, { k: "width", label: "Line width", min: 0.5, max: 8, step: 0.1, fmt: px, rand: [1, 3], when: (e) => e.mode !== "solarize" }, { k: "glow", label: "Glow", min: 0, max: 2, step: 0.01, fmt: f2, rand: [0.2, 1], when: (e) => e.mode !== "solarize" }, { k: "keep", label: "Picture", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.4], when: (e) => e.mode !== "solarize" }, { sw: "mono", label: "Ink only", when: (e) => e.mode !== "solarize" }]],
-    ["voronoi", "Crystallize", "Stylize", { cell: 42, edge: 0.06 }, [{ k: "cell", label: "Cell", min: 6, max: 300, step: 1, log: true, fmt: px, rand: [24, 80] }, { k: "edge", label: "Edges", min: 0, max: 0.5, step: 0.01, fmt: f2 }]],
+    ["voronoi", "Crystallize", "Stylize", { cell: 42, border: 1.5, borderMode: "shade", borderColor: "#1c1c1e", facets: 0.25 }, [{ seg: "borderMode", label: "Borders", options: [["shade", "Shade"], ["light", "Light"], ["color", "Color"]] }, { color: "borderColor", label: "Border color", when: (e) => e.borderMode === "color" }, { k: "cell", label: "Cell", min: 6, max: 300, step: 1, log: true, fmt: px, rand: [24, 80] }, { k: "border", label: "Border width", min: 0, max: 10, step: 0.25, fmt: (v) => (v ? v.toFixed(v % 1 ? 2 : 0) + "px" : "Off"), rand: [0.75, 3] }, { k: "facets", label: "Facets", min: 0, max: 1, step: 0.01, fmt: pct, pct: true, rand: [0, 0.6] }]],
     ["ascii", "ASCII", "Stylize", { cell: 14, set: "ascii", custom: "", font: "geist", mono: true, invert: false }, [{ seg: "set", options: [["ascii", "ASCII"], ["blocks", "Blocks"], ["dots", "Dots"], ["binary", "01"], ["custom", "Custom"]] }, FONT_SEG, { text: "custom", label: "Characters", when: (e) => e.set === "custom" }, { k: "cell", label: "Cell", min: 4, max: 80, step: 1, log: true, fmt: px, rand: [10, 20] }, { sw: "mono", label: "Ink only" }, { sw: "invert", label: "Invert" }]],
     ["touch", "Click ripples", "Interactive", { amp: 14, length: 46, speed: 420, life: 2.2, shade: 1 }, [{ k: "amp", label: "Strength", min: 0, max: 60, step: 0.5, fmt: px, rand: [6, 24] }, { k: "length", label: "Wavelength", min: 8, max: 300, step: 1, log: true, fmt: px, rand: [24, 90] }, { k: "speed", label: "Speed", min: 40, max: 2000, step: 10, log: true, fmt: (v) => v + " px/s", rand: [200, 800] }, { k: "life", label: "Lasts", min: 0.3, max: 8, step: 0.1, fmt: (v) => f2(v) + "s", rand: [1.2, 3.5] }, { k: "shade", label: "Light", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.5, 1.5] }]],
     ["trail", "Drag trails", "Interactive", { mode: "smear", size: 90, strength: 1, life: 1.6, swirl: 0.6, color: "#ffffff" }, [{ seg: "mode", options: [["smear", "Fluid"], ["smoke", "Smoke"]] }, { color: "color", label: "Smoke color" }, { k: "size", label: "Brush", min: 10, max: 400, step: 1, log: true, fmt: px, rand: [50, 160] }, { k: "strength", label: "Push", min: 0, max: 4, step: 0.01, fmt: f2, rand: [0.6, 1.6] }, { k: "swirl", label: "Swirl", min: 0, max: 3, step: 0.01, fmt: f2, rand: [0.2, 1.2] }, { k: "life", label: "Lasts", min: 0.2, max: 6, step: 0.1, fmt: (v) => f2(v) + "s", rand: [0.8, 2.5] }]],
@@ -495,7 +495,7 @@
     "gradmap.mix": "Blend with the original", "posterize.levels": "Steps of tone in each color", "heatmap.glow": "Bloom on the hottest areas",
     "chrome.strength": "How deep the metal surface looks", "chrome.bands": "How many reflections run across it", "riso.offset": "How far the ink layers slip out of register",
     "dither.levels": "Steps of tone before dots take over", "dither.pix": "Size of each dot of the pattern", "pixel.bevel": "Raised edges on each pixel",
-    "voronoi.edge": "Lines between the cells", "mesh.fade": "Tiles thin out across the canvas", "mesh.fadeAngle": "The direction the tiles fade toward", "touch.life": "How long a ripple lasts", "trail.strength": "How hard a drag pushes the picture",
+    "voronoi.border": "Thickness of the lines between cells", "voronoi.facets": "Shades each cell like a cut crystal face", "water.width": "Thickness of the bright caustic lines", "mesh.shuffle": "Gives each block its own color, picked from your design", "mesh.fade": "Tiles thin out across the canvas", "mesh.fadeAngle": "The direction the tiles fade toward", "touch.life": "How long a ripple lasts", "trail.strength": "How hard a drag pushes the picture",
     "trail.swirl": "How much the trail curls", "trail.life": "How long a trail lasts", "glyphs.change": "How often characters change during the loop", "glyphs.keep": "Changed letters stay changed",
     "glyphs.back": "A dark backdrop behind the characters", "chroma.amount": "How far red and blue slip apart", "paper.crumple": "Creases and folds", "paper.fiber": "Fibres in the paper",
     "dissolve.amount": "Where the solid core ends", "dissolve.edge": "How far cells scatter past the core", "dissolve.tint": "How much each cell's color varies",
@@ -566,7 +566,7 @@
     host.appendChild(row);
     return c;
   }
-  const bindKey = (obj, key) => ({ get: () => obj()[key], set: (v) => (obj()[key] = v) });
+  const bindKey = (obj, key) => ({ key, get: () => obj()[key], set: (v) => (obj()[key] = v) });
   function makeSeg(el, get, set) {
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-v]");
@@ -1343,7 +1343,10 @@
         makeSwitch(body, p.label, () => e()[p.sw], (v) => (e()[p.sw] = v), FX_TIP[id + "." + p.sw]);
         if (p.when) { const row = body.lastElementChild; syncers.push(() => (row.hidden = !p.when(e()))); }
       }
-      else if (p.color) makeColor(body, p.label, () => e()[p.color], (v) => (e()[p.color] = v));
+      else if (p.color) {
+        makeColor(body, p.label, () => e()[p.color], (v) => (e()[p.color] = v));
+        if (p.when) { const row = body.lastElementChild; syncers.push(() => (row.hidden = !p.when(e()))); }
+      }
       else if (p.text) {
         const row = document.createElement("div");
         row.className = "ctrl";
@@ -1461,16 +1464,25 @@
   const rollLimit = (k) => 1000 * (P[k] ?? 6);
   window.rollLimit = (where) => rollLimit(where === "home" ? "rollHome" : "rollStudio");
   window.rollRejected = (el) => { if (el && !reduceMotion.matches) el.animate([{ translate: "0" }, { translate: "-3px" }, { translate: "3px" }, { translate: "-2px" }, { translate: "2px" }, { translate: "0" }], { duration: 420, easing: "ease-in-out" }); };
+  function putPalette(hexes) {
+    if (gen() === "contours") {
+      const byLum = hexes.slice().sort((a, b) => lum(b) - lum(a)), bg = byLum[0];
+      const inks = hexes.filter((h) => h !== bg).sort((a, b) => Math.abs(lum(b) - lum(bg)) - Math.abs(lum(a) - lum(bg))).slice(0, 6);
+      S.bg = bg; S.transparent = false; setInks(inks.length > 1 ? inks : [inks[0] || "#111111", inks[0] || "#111111"]);
+    } else setGradColors(hexes);
+  }
   let surpriseTok = 0;
   const COLOR_FX = new Set(FXC.filter((f) => f[2] === "Color").map((f) => f[0]));
-  async function surprise(limited = true, keepColors = false) {
+  async function surprise(limited = true, keepColors = false, lockAnyway = false) {
     const tok = ++surpriseTok, was = S, t0 = performance.now(), lim = limited ? rollLimit("rollStudio") : 0, btn = $("surprise");
+    const locked = P.lockPal && (limited || lockAnyway) ? [...new Set(inPlay())] : null;
+    if (locked) keepColors = true;
     let best = null;
     btn.classList.add("busy");
     try {
       for (let i = 0; i < 5 && performance.now() - t0 < 1000; i++) {
         if (i) { await new Promise((r) => setTimeout(r, 0)); if (tok !== surpriseTok || S !== was) return; }
-        S = clone(was); roll(); if (keepColors) S.fxOrder = S.fxOrder.filter((id) => !COLOR_FX.has(id)); const cand = S; S = was;
+        S = clone(was); roll(); if (locked) putPalette(locked); if (keepColors) S.fxOrder = S.fxOrder.filter((id) => !COLOR_FX.has(id)); const cand = S; S = was;
         const ms = await drawCost(cand);
         if (tok !== surpriseTok || S !== was) return;
         if (!best || ms < best.ms) best = { st: cand, ms };
@@ -1482,6 +1494,13 @@
     update({ fade: true });
     // Sync palette: a roll in the Studio carries its colors over to Palettes (home rolls set the palette themselves).
     if (P.syncPal && !keepColors) window.Palettes?.load(inPlay().slice());
+  }
+  async function drawState(st, w, h) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"), sc = Math.max(w / st.w, h / st.h), dw = Math.round(st.w * sc), dh = Math.round(st.h * sc);
+    const src = isRaster(st) && TFX ? await fxGo(TFX, await fxJob(TFX, st, dw, dh, document.createElement("canvas")), undefined, () => grab(thumbCanvas)) : await rasterize(document.createElement("canvas"), T.buildSVG(st).svg, dw, dh);
+    x.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    return c;
   }
   const probeCanvas = document.createElement("canvas");
   async function drawCost(st) {
@@ -1530,6 +1549,14 @@
     variation();
   }
   $("variation").onclick = () => { variation(); update({ fade: true }); };
+  function syncLockPal() {
+    const b = $("lockPal"), on = !!P.lockPal;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.querySelector("use").setAttribute("href", on ? "#i-lock" : "#i-unlock");
+    b.dataset.tip = on ? "Colors locked: Surprise keeps them" : "Lock colors for Surprise"; b.setAttribute("aria-label", b.dataset.tip);
+  }
+  $("lockPal").onclick = () => { P.lockPal = !P.lockPal; savePrefs(); syncLockPal(); window.UI?.tip?.hide?.(); toast(P.lockPal ? "Colors locked. Surprise keeps your palette" : "Colors unlocked"); };
+  syncLockPal();
   function setStudioWide(on) {
     P.wide = on; savePrefs();
     document.querySelector(".app").classList.toggle("wide", on);
@@ -3615,11 +3642,7 @@
   });
   window.Studio = {
     usePalette(hexes) {
-      if (gen() === "contours") {
-        const byLum = hexes.slice().sort((a, b) => lum(b) - lum(a)), bg = byLum[0];
-        const inks = hexes.filter((h) => h !== bg).sort((a, b) => Math.abs(lum(b) - lum(bg)) - Math.abs(lum(a) - lum(bg))).slice(0, 6);
-        S.bg = bg; S.transparent = false; setInks(inks.length > 1 ? inks : [inks[0] || "#111111", inks[0] || "#111111"]);
-      } else setGradColors(hexes);
+      putPalette(hexes);
       P.slot = "colors";
       update({ fade: true });
     },
@@ -3683,8 +3706,43 @@
     surprise: (opts) => surprise(false, !!opts?.keepColors),
     svg: () => current.svg,
     png: (scale = 1) => pngBlob(scale),
-    generators: () => GENS.map(([id, name, what]) => ({ id, name, what })),
-    effects: () => FXC.map(([id, name, cat, d]) => ({ id, name, category: cat, defaults: d })),
+    generators: () => GENS.map(([id, name, what]) => ({ id, name, what, set: id === "contours" ? { source: "contours" } : { source: "gradient", grad: { type: id } } })),
+    effects: () => FXC.map(([id, name, cat, d, params]) => ({ id, name, category: cat, defaults: d, options: params.map((p) => {
+      const o = p.seg ? { key: p.seg, type: "choice", label: p.label || p.seg, choices: p.options.map(([value, label]) => ({ value, label })) }
+        : p.sw ? { key: p.sw, type: "switch", label: p.label }
+        : p.color ? { key: p.color, type: "color", label: p.label }
+        : p.text ? { key: p.text, type: "text", label: p.label }
+        : { key: p.k, type: "number", label: p.label, min: p.min, max: p.max, step: p.step, ...(p.pct ? { unit: "fraction from 0 to 1, shown as a percent" } : {}), ...(p.log ? { scale: "logarithmic" } : {}) };
+      const tip = p.tip || FX_TIP[id + "." + o.key];
+      return tip ? { ...o, tip } : o;
+    }) })),
+    settings() {
+      const PRE = { shape: "", lines: "", color: "", gradient: "grad.", motion: "motion." };
+      return {
+        note: "Keys are paths into the settings object; pass them to apply as nested objects, for example { grad: { scale: 1.2 } }. appliesNow is false for sliders the current generator or pattern ignores.",
+        sliders: sliders.filter((c) => c.key && c.group in PRE).map((c) => ({ key: PRE[c.group] + c.key, group: c.group, label: c.label, min: c.min, max: c.max, step: c.step, ...(c.pct ? { unit: "fraction from 0 to 1" } : {}), ...(c.log ? { scale: "logarithmic" } : {}), ...(c.tip || SLIDER_TIP[c.label] ? { tip: c.tip || SLIDER_TIP[c.label] } : {}), appliesNow: c.visible() })),
+        choices: {
+          generator: GENS.map(([id, name]) => ({ id, name })),
+          pattern: T.PATTERNS.map((p) => ({ id: p.id, label: p.label, note: "contours only" })),
+          mode: ["lines", "bands", "layers", "shaded"],
+          "grad.noise": NOISE_TYPES.map(([id, label]) => ({ id, label })),
+          "motion.type": Object.entries(MOTION_NAME).map(([id, label]) => ({ id, label })),
+        },
+      };
+    },
+    async render(st, w = 480, h = 300) { return drawState(withDefaults({ ...clone(S), ...clone(st) }), w, h); },
+    async candidates(n = 4, opts = {}) {
+      const was = S, out = [], locked = opts.keepColors ? [...new Set(inPlay())] : null;
+      for (let i = 0; out.length < n && i < n * 3; i++) {
+        S = clone(was);
+        if (opts.kind === "variation") variation(); else roll();
+        if (locked) { putPalette(locked); S.fxOrder = S.fxOrder.filter((id) => !COLOR_FX.has(id)); }
+        const c = S, description = window.Studio.describe(); S = was;
+        if (!opts.fast) { const ms = await drawCost(c); if (ms > 4000) continue; }
+        out.push({ state: c, description });
+      }
+      return out;
+    },
     describe() {
       const g = gen(), cols = gen() === "contours" ? [S.bg, ...inksOf()] : inksOf();
       const named = cols.map((c) => `${c} (${window.Color.name(c)})`).join(", ");
